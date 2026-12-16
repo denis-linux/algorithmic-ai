@@ -1,0 +1,447 @@
+{
+  "concept": "Кремний",
+  "as_of": "2026-12-15",
+  "purpose": "Пример работы алгоритма обратной реконструкции. Шаги перечислены от конца к началу. Массив forward_order задаёт порядок проверки от начала к концу. Ссылки и локаторы читаются по sources.",
+  "sources": {
+    "CBSA": {
+      "title": "Certain Silicon Metal. Statement of Reasons, 2019",
+      "url": "https://www.industry.gov.au/sites/default/files/adc/public-record/2024-07/non-confidential_attachment_4_-_cbsa_silicon_metal_expiry_review_statement_of_reasons_-_mar_2019_0.pdf#page=6",
+      "consulted": "Production Process, §§ 22–27"
+    },
+    "JRC": {
+      "title": "Best Available Techniques Reference Document for the Non-Ferrous Metals Industries",
+      "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2020-01/JRC107041_NFM_bref2017.pdf#page=844",
+      "consulted": "Глава 8, печатная с. 792"
+    },
+    "SIND": {
+      "title": "Sindland & Tangstad. Production Rate of SiO Gas from Industrial Quartz and Silicon, 2021",
+      "url": "https://doi.org/10.1007/s11663-021-02143-4",
+      "consulted": "Introduction и Metallurgical Production of High-Silicon Alloys, уравнения 1–4"
+    },
+    "FOLS": {
+      "title": "Folstad et al. Effect of Different SiO₂ Polymorphs on the Reaction Between SiO₂ and SiC in Si Production, 2021",
+      "url": "https://doi.org/10.1007/s11663-020-02053-x",
+      "consulted": "Introduction и Abstract"
+    },
+    "NTNU": {
+      "title": "Elena Dal Martello. Impurity distribution and reduction behaviour of quartz in the production of high purity silicon. Докторская диссертация, NTNU, 2012",
+      "url": "https://hdl.handle.net/11250/249045",
+      "consulted": "Библиографическая карточка, Abstract, Consists of"
+    },
+    "DAL": {
+      "title": "Dal Martello et al. Study of Pellets and Lumps as Raw Materials in Silicon Production from Quartz and Silicon Carbide, 2011",
+      "url": "https://doi.org/10.1007/s11663-011-9529-y",
+      "consulted": "Abstract и описание лабораторного сравнения"
+    },
+    "SHI": {
+      "title": "Г. А. Шишкин. Ресурсосберегающая технология производства кремния на основе механизма водород-углеродистого восстановления. Кандидатская диссертация, Иркутск, 2003",
+      "url": "https://www.dissercat.com/content/resursosberegayushchaya-tekhnologiya-proizvodstva-kremniya-na-osnove-mekhanizma-vodorod-ugle",
+      "consulted": "Оглавление, §§ 1.2–1.4, гл. 2, постановка задачи"
+    },
+    "BER": {
+      "title": "J. Berzelius. Description du silicium, et de la manière dont il se comporte avec d’autres corps. Annales des mines, 1825, раздел 14 по работе 1824 г.",
+      "url": "https://annales.minesparis.psl.eu/numeros/ANN_1825_S01_10/ANN_1825_S01_10.pdf#page=44",
+      "consulted": "Печатные с. 83, 87–88, раздел Préparation"
+    },
+    "GAY": {
+      "title": "Gay-Lussac & Thénard. Recherches physico-chimiques, tome 2, 1811",
+      "url": "https://books.google.com/books?id=w8YPAAAAQAAJ",
+      "consulted": "Библиографическая запись. Преемственность опыта отдельно проверена по тексту Берцелиуса"
+    },
+    "HIST": {
+      "title": "Name game: the naming history of the chemical elements, part 1",
+      "url": "https://doi.org/10.1007/s10698-022-09448-5",
+      "consulted": "Раздел Silicon и библиография, записи Bergman & Grönlund 1779 и Berzelius 1824a"
+    },
+    "ETH": {
+      "title": "Torberni Bergman opuscula physica et chemica, XIII. De terra silicea",
+      "url": "https://www.e-rara.ch/download/pdf/6495466.pdf",
+      "consulted": "Оцифрованный текст из собрания трудов, отличаем это издание от первоначальной диссертации"
+    },
+    "PEL": {
+      "title": "Metherall et al. Modelling the reduction of quartz in a quartz–carbon pellet",
+      "url": "https://ora.ox.ac.uk/objects/uuid%3A20cdcf5b-0179-402d-9f5f-8854d9cba48f/files/rgb19f682d#page=4",
+      "consulted": "Печатная с. 4, текст перед уравнением 5 об условиях для гранул"
+    }
+  },
+  "routes": [
+    {
+      "id": "production",
+      "question": "Как сырьё в работающей электропечи стало твёрдой отливкой технического кремния по маршруту через ковш?",
+      "end": "отливка",
+      "start": [
+        "кварцевое сырьё",
+        "углеродный восстановитель",
+        "работающая электропечь с энергоснабжением",
+        "доступный ковш",
+        "доступная форма"
+      ],
+      "reverse_steps": [
+        {
+          "id": "T1",
+          "inputs": [
+            "расплав в форме"
+          ],
+          "output": "отливка",
+          "action": "Охладить разлитый кремний до твёрдого состояния.",
+          "evidence": [
+            [
+              "CBSA",
+              "§§ 26–27"
+            ]
+          ],
+          "status": "описано в источнике"
+        },
+        {
+          "id": "T2",
+          "inputs": [
+            "расплав после отделения шлака",
+            "доступная форма"
+          ],
+          "output": "расплав в форме",
+          "action": "Перелить расплав из ковша в форму.",
+          "evidence": [
+            [
+              "CBSA",
+              "§ 26"
+            ],
+            [
+              "JRC",
+              "гл. 8, с. 792"
+            ]
+          ],
+          "status": "описано в источнике"
+        },
+        {
+          "id": "T3",
+          "inputs": [
+            "расплав и шлак в ковше"
+          ],
+          "output": "расплав после отделения шлака",
+          "action": "Фазы разделяются в ковше. Отдельная более глубокая очистка зависит от требуемого продукта.",
+          "evidence": [
+            [
+              "CBSA",
+              "§§ 24–25"
+            ]
+          ],
+          "status": "описано в источнике"
+        },
+        {
+          "id": "T4",
+          "inputs": [
+            "жидкий кремний в печи",
+            "доступный ковш"
+          ],
+          "output": "расплав и шлак в ковше",
+          "action": "Выпустить жидкий кремний из печи в ковш с сопутствующим шлаком.",
+          "evidence": [
+            [
+              "CBSA",
+              "§§ 23–24"
+            ]
+          ],
+          "status": "описано в источнике"
+        },
+        {
+          "id": "T5",
+          "inputs": [
+            "загруженная работающая печь"
+          ],
+          "output": "жидкий кремний в печи",
+          "action": "Восстановление кремнезёма в печи. Внутренние реакции раскрыты в furnace_reactions.",
+          "evidence": [
+            [
+              "CBSA",
+              "§§ 22–23"
+            ],
+            [
+              "SIND",
+              "уравнения 1–4"
+            ],
+            [
+              "FOLS",
+              "Introduction"
+            ]
+          ],
+          "status": "описано в источнике"
+        },
+        {
+          "id": "T6",
+          "inputs": [
+            "кварцевое сырьё",
+            "углеродный восстановитель",
+            "работающая электропечь с энергоснабжением"
+          ],
+          "output": "загруженная работающая печь",
+          "action": "Подать кварцевое сырьё и восстановитель в работающую печь.",
+          "evidence": [
+            [
+              "CBSA",
+              "§ 22"
+            ],
+            [
+              "SIND",
+              "Introduction"
+            ]
+          ],
+          "status": "описано в источнике"
+        }
+      ],
+      "forward_order": [
+        "T6",
+        "T5",
+        "T4",
+        "T3",
+        "T2",
+        "T1"
+      ],
+      "alternative": "JRC, гл. 8, с. 792, указывает также прямой выпуск к месту разливки. Для него маршрут через ковш следует перестроить.",
+      "closure": "Путь замыкается на уровне операций работающей установки. Начальное распределение промежуточных продуктов при холодном пуске выходит за заданную границу."
+    },
+    {
+      "id": "discovery",
+      "question": "Как Берцелиус описал полученный образец и какие предшественники названы в его рассказе?",
+      "end": "описание свойств выделенного образца",
+      "start": [
+        "ранний опыт Гей-Люссака и Тенара",
+        "газообразное фтористое соединение кремния",
+        "доступный способ Бруннера и его исходные материалы",
+        "двойная фтористая соль",
+        "калий для солевого варианта"
+      ],
+      "reverse_steps": [
+        {
+          "id": "H1",
+          "inputs": [
+            "очищенный образец"
+          ],
+          "output": "описание свойств выделенного образца",
+          "action": "Автор описывает наблюдаемые свойства изолированного вещества.",
+          "evidence": [
+            [
+              "BER",
+              "с. 83, 87–88"
+            ],
+            [
+              "HIST",
+              "Silicon, Berzelius 1824a"
+            ]
+          ],
+          "status": "описано в источнике"
+        },
+        {
+          "id": "H2",
+          "inputs": [
+            "продукт солевого варианта"
+          ],
+          "output": "очищенный образец",
+          "action": "Отделить продукты, сопутствующие образцу, и очистить оставшееся вещество.",
+          "evidence": [
+            [
+              "BER",
+              "с. 87–88, Préparation"
+            ]
+          ],
+          "status": "описано в источнике"
+        },
+        {
+          "id": "H3",
+          "inputs": [
+            "двойная фтористая соль",
+            "калий для солевого варианта"
+          ],
+          "output": "продукт солевого варианта",
+          "action": "В варианте, который автор назвал более удобным, применить двойную соль и калий.",
+          "evidence": [
+            [
+              "BER",
+              "с. 87–88, Préparation"
+            ]
+          ],
+          "status": "описано в источнике",
+          "reported_earlier_step": "H4",
+          "link_meaning": "Это хронологическая связь двух вариантов в рассказе автора. Для каждого варианта отдельно указаны материальные входы."
+        },
+        {
+          "id": "H4",
+          "inputs": [
+            "газообразное фтористое соединение кремния",
+            "калий для первого опыта"
+          ],
+          "output": "смесь первого опыта",
+          "action": "Берцелиус сообщает, что повторил опыт с газом и калием и получил смесь.",
+          "evidence": [
+            [
+              "BER",
+              "с. 87, Préparation"
+            ],
+            [
+              "GAY",
+              "метаданные тома 2, 1811"
+            ]
+          ],
+          "status": "описано в источнике",
+          "known_precedent": [
+            "ранний опыт Гей-Люссака и Тенара"
+          ],
+          "link_meaning": "Сам Берцелиус называет предшественников."
+        },
+        {
+          "id": "H5",
+          "inputs": [
+            "доступный способ Бруннера и его исходные материалы"
+          ],
+          "output": "калий для первого опыта",
+          "action": "Берцелиус указывает, как приготовил калий для предыдущего опыта с газом.",
+          "evidence": [
+            [
+              "BER",
+              "с. 87, Préparation"
+            ]
+          ],
+          "status": "описано в источнике"
+        }
+      ],
+      "forward_order": [
+        "H5",
+        "H4",
+        "H3",
+        "H2",
+        "H1"
+      ],
+      "closure": "Достигнуты заранее выбранные исследовательские условия. Происхождение партии калия для солевого варианта оставлено в начальных условиях."
+    }
+  ],
+  "furnace_reactions": {
+    "parent": "T5",
+    "conditions": "Работающая печь. R2 раскрывает образование SiC. R1 и R4 раскрывают два источника SiO. R3 — основная описанная реакция образования жидкого Si в горячей зоне.",
+    "balance_convention": "Отрицательный коэффициент соответствует расходу, положительный — образованию. Формулы передают молярную стехиометрию.",
+    "reactions": [
+      {
+        "id": "R3",
+        "net": {
+          "SiC": -1,
+          "SiO": -1,
+          "Si": 2,
+          "CO": 1
+        },
+        "evidence": [
+          [
+            "SIND",
+            "уравнение 3"
+          ]
+        ]
+      },
+      {
+        "id": "R2",
+        "net": {
+          "SiO": -1,
+          "C": -2,
+          "SiC": 1,
+          "CO": 1
+        },
+        "evidence": [
+          [
+            "SIND",
+            "уравнение 2"
+          ]
+        ]
+      },
+      {
+        "id": "R1",
+        "net": {
+          "SiO2": -1,
+          "Si": -1,
+          "SiO": 2
+        },
+        "evidence": [
+          [
+            "SIND",
+            "уравнение 1"
+          ]
+        ]
+      },
+      {
+        "id": "R4",
+        "net": {
+          "SiO2": -2,
+          "SiC": -1,
+          "SiO": 3,
+          "CO": 1
+        },
+        "evidence": [
+          [
+            "SIND",
+            "уравнение 4"
+          ],
+          [
+            "FOLS",
+            "Introduction и Abstract"
+          ]
+        ]
+      }
+    ],
+    "balance_check": {
+      "sum": [
+        "R1",
+        "R2",
+        "R3"
+      ],
+      "expected_net": {
+        "SiO2": -1,
+        "C": -2,
+        "Si": 1,
+        "CO": 2
+      },
+      "published_reference": [
+        "FOLS",
+        "Introduction"
+      ],
+      "interpretation": "Промежуточные SiO и SiC сокращаются при сложении. Контроль проверяет материальный баланс выбранной комбинации реакций."
+    }
+  },
+  "open_questions": [
+    {
+      "question": "Как инициируются реакции при заданном режиме пуска?",
+      "status": "за границей примера с работающей печью",
+      "evidence": [
+        [
+          "PEL",
+          "с. 4, перед уравнением 5"
+        ]
+      ],
+      "next_search": "Пуск промышленной печи и начальные реакции в лабораторной грануле искать отдельно по условиям каждого объекта."
+    },
+    {
+      "question": "Обращался ли Берцелиус именно к диссертации Уппсалы 1779 г. о кремнезёме?",
+      "status": "открытый вопрос о прямой исторической связи",
+      "evidence": [
+        [
+          "HIST",
+          "библиография Bergman & Grönlund 1779"
+        ],
+        [
+          "ETH",
+          "раздел XIII, De terra silicea"
+        ]
+      ],
+      "next_search": "Искать прямое указание в ссылках, письмах или лабораторных записях Берцелиуса."
+    }
+  ],
+  "dissertation_trails": [
+    {
+      "source": "NTNU",
+      "followed_to": "DAL",
+      "finding": "При одинаковых исследованных условиях сравнения в кусковой шихте авторы обнаружили больший объём кремния, чем в окатышах.",
+      "locator": "DAL, Abstract",
+      "evidence_relationship": "Публикация входит в состав диссертации."
+    },
+    {
+      "source": "SHI",
+      "finding": "Разделы 1.2–1.4 указывают на промежуточные соединения и взаимодействие сырья с восстановителем. В главе 2 рассмотрен иной маршрут с участием водорода.",
+      "locator": "оглавление и постановка задачи",
+      "evidence_relationship": "Запись для поиска альтернативного маршрута."
+    }
+  ]
+}
